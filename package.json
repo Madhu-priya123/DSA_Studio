@@ -12,11 +12,12 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types tests/data-safety.test.mjs && node --experimental-strip-types tests/cross-tab.test.mjs && node --experimental-strip-types tests/visualizations.test.mjs && npm run test:auth",
+    "test": "node --experimental-strip-types tests/data-safety.test.mjs && node --experimental-strip-types tests/cross-tab.test.mjs && node --experimental-strip-types tests/visualizations.test.mjs && npm run test:auth && npm run test:migration",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test:auth": "node --test tests/auth-redirect.test.mjs tests/auth-state.test.mjs tests/protected-route.test.mjs tests/profile-init.test.mjs && npm run test:auth:components",
-    "test:auth:components": "vitest run --config vitest.config.ts"
+    "test:auth:components": "vitest run --config vitest.config.ts",
+    "test:migration": "node --experimental-strip-types --test tests/guest-migration.test.mjs tests/migration-service.test.mjs tests/migration-checkpoints.test.mjs tests/guest-archive.test.mjs tests/archive-service.test.mjs tests/migration-workflow.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
